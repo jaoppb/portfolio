@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     tools = {
-      url = "github:jaoppb/tools/v0.1.0";
+      url = "github:jaoppb/tools/v0.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
     };
@@ -23,9 +23,7 @@
             pkgs.gh
             pkgs.nodejs
             pkgs.pnpm
-            toolsPkgs.issues-check
-            toolsPkgs.project-sync
-            toolsPkgs.repo-sync
+            toolsPkgs.default
           ];
         };
       }

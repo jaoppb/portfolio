@@ -47,12 +47,5 @@ items = [
     { title = "v0.3.0", description = "Post-launch iterations: project detail pages, blog, analytics, and automation", state = "open" },
 ]
 
-[github.issues.rules]
-cycle = true
-labels = true
-membership = false
-milestone = true
-parent = false
-references = false
-release = true
-text = false
+[workflow]
+extends = "builtin:tools"

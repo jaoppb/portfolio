@@ -127,7 +127,7 @@ The workflow tooling is distributed via Nix Flake from [`jaoppb/tools`](https://
   ```bash
   just issues-check
   ```
-  Runs `issues-check` against repository rules and open issues.
+  Runs `tools issues check` against repository rules and open issues.
 
 - **Checking Repository Drift**:
   ```bash
