@@ -21,7 +21,7 @@ pnpm --filter web dev
 
 Sem direnv, rode `nix develop` no lugar de `direnv allow` e continue com `pnpm install`.
 
-O shell fornece `just`, `gh`, Node.js, pnpm e os utilitários do [`jaoppb/tools`](https://github.com/jaoppb/tools) (`issues-check`, `repo-sync`, `project-sync`). O pnpm troca para a versão fixada no campo `packageManager` do `package.json`.
+O shell fornece `just`, `gh`, Node.js, pnpm e os CLI `tools` do [`jaoppb/tools`](https://github.com/jaoppb/tools) (`tools issues check`, `tools repo check|sync`, `tools project check|sync`). O pnpm troca para a versão fixada no campo `packageManager` do `package.json`.
 
 > **Lacuna conhecida:** o shell não fornece o `terraform`. As receitas do `just` que o usam (`tf`, `tf-bootstrap`, `tf-check`, `tf-fmt` e, portanto, `check` e `format`) só funcionam se o Terraform já estiver instalado na sua máquina. Veja [#56](https://github.com/jaoppb/portfolio/issues/56).
 
@@ -55,7 +55,7 @@ Para rodar um script só no site, use `pnpm --filter web <script>`, por exemplo 
 | `just tf <args>`, `just tf-bootstrap <args>` | Roda o Terraform em `terraform/` ou `terraform/bootstrap` |
 | `just tf-check`, `just tf-fmt` | Valida ou formata a configuração do Terraform |
 | `just issues-check` | Audita as issues abertas contra as regras de workflow |
-| `just repo-check`, `just repo-sync` | Audita ou aplica configurações, labels e milestones do repositório a partir de `tools.toml` |
+| `just repo-check`, `just repo-sync` (também `repo-sync-settings`, `repo-sync-labels`, `repo-sync-milestones`) | Audita ou aplica configurações, labels e milestones do repositório a partir de `tools.toml` |
 
 As receitas `issues-check` e `repo-*` exigem o `gh` autenticado.
 

@@ -5,27 +5,27 @@ default:
 
 # Audit open GitHub issues against repository workflow rules
 issues-check:
-    issues-check
+    tools issues check
 
 # Audit GitHub repository settings, labels, and milestones against tools.toml
 repo-check:
-    repo-sync --check
+    tools repo check
 
 # Synchronize all GitHub repository configuration (settings, labels, milestones) to match tools.toml
 repo-sync:
-    repo-sync
+    tools repo sync
 
 # Synchronize GitHub repository settings only to match tools.toml
-settings-sync:
-    repo-sync --settings
+repo-sync-settings:
+    tools repo sync --settings
 
 # Synchronize GitHub repository labels only to match tools.toml
-labels-sync:
-    repo-sync --labels
+repo-sync-labels:
+    tools repo sync --labels
 
 # Synchronize GitHub repository milestones only to match tools.toml
-milestones-sync:
-    repo-sync --milestones
+repo-sync-milestones:
+    tools repo sync --milestones
 
 # Bootstrap and reconcile all repository configuration (settings, labels, milestones)
 repo-bootstrap: repo-sync

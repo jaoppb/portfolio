@@ -21,7 +21,7 @@ pnpm --filter web dev
 
 Without direnv, run `nix develop` instead of `direnv allow`, then continue with `pnpm install`.
 
-The dev shell provides `just`, `gh`, Node.js, pnpm and the [`jaoppb/tools`](https://github.com/jaoppb/tools) helpers (`issues-check`, `repo-sync`, `project-sync`). pnpm switches to the version pinned in `package.json`'s `packageManager` field.
+The dev shell provides `just`, `gh`, Node.js, pnpm and the [`jaoppb/tools`](https://github.com/jaoppb/tools) `tools` CLI (`tools issues check`, `tools repo check|sync`, `tools project check|sync`). pnpm switches to the version pinned in `package.json`'s `packageManager` field.
 
 > **Known gap:** the dev shell does not provide `terraform`. The `just` recipes that call it (`tf`, `tf-bootstrap`, `tf-check`, `tf-fmt`, and therefore `check` and `format`) only work if Terraform is already installed on your machine. See [#56](https://github.com/jaoppb/portfolio/issues/56).
 
@@ -55,7 +55,7 @@ Run a script in the site only with `pnpm --filter web <script>`, for example `de
 | `just tf <args>`, `just tf-bootstrap <args>` | Run Terraform in `terraform/` or `terraform/bootstrap` |
 | `just tf-check`, `just tf-fmt` | Validate or format the Terraform configuration |
 | `just issues-check` | Audit open GitHub issues against the workflow rules |
-| `just repo-check`, `just repo-sync` | Audit or apply repository settings, labels and milestones from `tools.toml` |
+| `just repo-check`, `just repo-sync` (also `repo-sync-settings`, `repo-sync-labels`, `repo-sync-milestones`) | Audit or apply repository settings, labels and milestones from `tools.toml` |
 
 The `issues-check` and `repo-*` recipes need an authenticated `gh`.
 
